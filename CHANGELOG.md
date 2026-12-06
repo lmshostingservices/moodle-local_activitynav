@@ -1,3 +1,12 @@
+## [1.5.5] - 2026-12-06
+
+### Changed
+- **Licence check.** Activity Navigation now needs a one-time unlock for your site (50 LMS Labs credits), like the other LMS Labs paid plugins. Sites that already bought it unlock automatically once the LMS Labs Site ID and API key are entered (in LMS Labs Central Config or in the plugin's settings). Until then the Previous and Next activity buttons are not shown, and the plugin's settings page explains how to unlock it.
+
+### Fixed
+- When "Require completion for Next" is on, Moodle's own activity navigation at the foot of the page is locked too: its Next link shows a lock, and later activities are greyed out in "Jump to", until the activity is complete. Both open again as soon as it is.
+- Settings refer to LMS Labs rather than AI Grader.
+
 ## [v1.5.4] - 2026-08-29
 
 ### Changed

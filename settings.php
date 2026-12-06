@@ -27,34 +27,42 @@ defined('MOODLE_INTERNAL') || die();
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_activitynav', get_string('pluginname', 'local_activitynav'));
 
-    // Check if Central Config plugin is installed (provides site-wide credentials)
+    // LMS Labs licence: say so on this plugin's own settings page while it is locked.
+    if ($ADMIN->fulltree && optional_param('section', '', PARAM_ALPHANUMEXT) === 'local_activitynav') {
+        if (!\local_activitynav\unlock_verifier::is_unlocked(true)) {
+            \local_activitynav\unlock_verifier::show_unlock_notice();
+        }
+    }
+
+    // Check if Central Config plugin is installed (provides site-wide credentials).
     $centralconfiginstalled = file_exists($CFG->dirroot . '/local/aiconfig/version.php');
-    
-    // API Credentials heading
+    $fallback = $centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_activitynav') : '';
+
+    // API Credentials heading.
     $settings->add(new admin_setting_heading(
         'local_activitynav/apicredentials',
         get_string('apicredentials', 'local_activitynav'),
         get_string('apicredentials_desc', 'local_activitynav')
     ));
-    
-    // Site ID (fallback if Central Config not installed)
+
+    // Site ID (fallback if Central Config not installed).
     $settings->add(new admin_setting_configtext(
         'local_activitynav/siteid',
         get_string('siteid', 'local_activitynav'),
-        get_string('siteid_desc', 'local_activitynav') . ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_activitynav') : ''),
+        get_string('siteid_desc', 'local_activitynav') . $fallback,
         '',
         PARAM_TEXT
     ));
-    
-    // API Key (fallback if Central Config not installed)
+
+    // API Key (fallback if Central Config not installed).
     $settings->add(new admin_setting_configpasswordunmask(
         'local_activitynav/apikey',
         get_string('apikey', 'local_activitynav'),
-        get_string('apikey_desc', 'local_activitynav') . ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_activitynav') : ''),
+        get_string('apikey_desc', 'local_activitynav') . $fallback,
         ''
     ));
-    
-    // General Settings heading
+
+    // General Settings heading.
     $settings->add(new admin_setting_heading(
         'local_activitynav/generalsettings',
         get_string('generalsettings', 'local_activitynav'),

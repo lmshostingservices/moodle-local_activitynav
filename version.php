@@ -25,16 +25,16 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_activitynav';
-$plugin->version   = 2026082901;  // 2026-06-15, v1.5.0
+$plugin->version   = 2026120600;
 $plugin->requires  = 2022041900;
-$plugin->supported  = [400, 500];  // Moodle 4.0 to 5.x
+$plugin->supported = [400, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.5.4'; // RELEASE RECOVERY: Republished the reviewed authoritative source under a new immutable tag because the historical tag contained a different source tree. No functional changes.
-// v1.5.0: UX — reduce confusion between plugin nav and in-activity navigation (e.g. Book chapters).
+$plugin->release   = '1.5.5';
+// V1.5.0: UX — reduce confusion between plugin nav and in-activity navigation (e.g. Book chapters).
 // Two changes:
 // 1. Button labels changed from "Previous"/"Next" to "Previous activity"/"Next activity" — unambiguous
-//    even when a Book or similar activity has its own Prev/Next chapter buttons below.
-//    Uses the existing (but previously unused) lang strings previousactivity/nextactivity.
+// even when a Book or similar activity has its own Prev/Next chapter buttons below.
+// Uses the existing (but previously unused) lang strings previousactivity/nextactivity.
 // 2. Thin grey separator line (border-bottom: 1px solid #e5e7eb) added below the button bar,
-//    with matching dark-mode colour (#334155), visually disconnecting the plugin nav bar
-//    from the activity content that follows.
+// with matching dark-mode colour (#334155), visually disconnecting the plugin nav bar
+// from the activity content that follows.

@@ -19,14 +19,26 @@
  *
  * @package    local_activitynav
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_activitynav\privacy;
 
 use core_privacy\local\metadata\null_provider;
 
+/**
+ * Privacy provider: the plugin stores no personal data.
+ *
+ * @package    local_activitynav
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class provider implements null_provider {
+    /**
+     * The language string that explains why the plugin stores no data.
+     *
+     * @return string
+     */
     public static function get_reason(): string {
         return 'privacy:metadata';
     }

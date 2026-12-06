@@ -19,11 +19,15 @@
  *
  * @package    local_activitynav
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Upgrade steps.
+ *
+ * @param int $oldversion The version being upgraded from.
+ * @return bool
+ */
 function xmldb_local_activitynav_upgrade($oldversion) {
     if ($oldversion < 2026061500) {
         upgrade_plugin_savepoint(true, 2026061500, 'local', 'activitynav');

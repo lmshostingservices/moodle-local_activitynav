@@ -25,8 +25,6 @@
 
 namespace local_activitynav\hook;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Hook callbacks for Activity Navigation plugin.
  */
@@ -38,7 +36,7 @@ class before_footer_html_generation {
      * @param \core\hook\output\before_footer_html_generation $hook The hook object.
      */
     public static function callback(\core\hook\output\before_footer_html_generation $hook): void {
-        // Use the shared implementation from lib.php
+        // Use the shared implementation from lib.php.
         local_activitynav_inject_navigation();
     }
 }
