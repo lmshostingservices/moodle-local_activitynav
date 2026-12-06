@@ -20,7 +20,7 @@
  * Moodle 4.x will use the legacy local_activitynav_before_footer() callback in lib.php.
  *
  * @package    local_activitynav
- * @copyright  2025 Essay Grader AI
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

@@ -23,7 +23,7 @@
  * Supports both Moodle 4.x (legacy callback) and Moodle 5.x (new hook system).
  *
  * @package    local_activitynav
- * @copyright  2025 Essay Grader AI
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

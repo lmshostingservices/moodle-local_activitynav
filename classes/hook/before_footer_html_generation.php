@@ -19,7 +19,7 @@
  * This is used in Moodle 5.0+ which uses the new hook system.
  *
  * @package    local_activitynav
- * @copyright  2025 Essay Grader AI
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

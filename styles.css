@@ -46,7 +46,7 @@
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    text-decoration: none !important;
+    text-decoration: none;
     color: #475569;
     font-size: 0.8125rem;
     font-weight: 500;
@@ -54,12 +54,13 @@
     white-space: nowrap;
 }
 
-.activitynav-btn:hover {
-    background: #ffffff;
+a.activitynav-btn:hover,
+a.activitynav-btn:focus {
+    background: #fff;
     border-color: #3b82f6;
     color: #1e40af;
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
-    text-decoration: none !important;
+    text-decoration: none;
 }
 
 .activitynav-prev {

@@ -18,7 +18,7 @@
  * Capability definitions for Activity Navigation plugin.
  *
  * @package    local_activitynav
- * @copyright  2025 Essay Grader AI
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
