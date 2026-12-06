@@ -363,30 +363,37 @@ require(['jquery'], function ($) {
     }
 
     var coreRestore = [];
+    var coreUnlocked = false;
 
     /**
      * Lock Moodle's own activity navigation while this activity is incomplete:
      * the Next link at the foot of the page, and later activities in Jump to.
      */
     function lockCoreNavigation() {
-        if (!config.requireCompletion || config.isCompleted) {
+        if (!config.requireCompletion || config.isCompleted || coreUnlocked) {
             return;
         }
-        var link = document.getElementById('next-activity-link');
-        if (link && link.parentNode) {
+        // Moodle 4.x/5.0-5.2: #next-activity-link. Moodle 5.3+: the sticky footer's Next link.
+        var links = document.querySelectorAll('#next-activity-link, a.course-linear-navigation-link[href$="/next"]');
+        Array.prototype.forEach.call(links, function (link) {
+            if (!link.parentNode) {
+                return;
+            }
             var locked = document.createElement('span');
-            locked.className = 'btn btn-link disabled activitynav-corelocked';
+            locked.className = (link.className || 'btn btn-link') + ' disabled activitynav-corelocked';
             locked.setAttribute('aria-disabled', 'true');
             locked.setAttribute('title', config.strings.completionrequired);
             locked.textContent = link.textContent.trim();
-            locked.insertAdjacentHTML('beforeend', '<svg class="activitynav-icon activitynav-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>');
+            locked.insertAdjacentHTML('beforeend', '<svg class="activitynav-icon activitynav-lock" viewBox="0 0 24 24" ' +
+                'fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" ' +
+                'height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>');
             link.parentNode.replaceChild(locked, link);
             coreRestore.push(function () {
                 if (locked.parentNode) {
                     locked.parentNode.replaceChild(link, locked);
                 }
             });
-        }
+        });
         var select = document.getElementById('jump-to-activity');
         if (select) {
             Array.prototype.forEach.call(select.options, function (option) {
@@ -401,9 +408,28 @@ require(['jquery'], function ($) {
     }
 
     /**
+     * Keep Moodle's own Next locked if Moodle redraws its navigation (for example the 5.3 footer).
+     */
+    function keepCoreNavigationLocked() {
+        if (!config.requireCompletion || config.isCompleted || !window.MutationObserver) {
+            return;
+        }
+        var observer = new MutationObserver(function () {
+            if (coreUnlocked) {
+                observer.disconnect();
+                return;
+            }
+            lockCoreNavigation();
+        keepCoreNavigationLocked();
+        });
+        observer.observe(document.body, {childList: true, subtree: true});
+    }
+
+    /**
      * Give Moodle's own activity navigation back once the activity is complete.
      */
     function unlockCoreNavigation() {
+        coreUnlocked = true;
         coreRestore.forEach(function (restore) {
             restore();
         });
